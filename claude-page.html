@@ -1,0 +1,1103 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Quit IQOS</title>
+<style>
+:root{
+  --bg:#fff5fb; --card:#ffffff; --text:#3b2350; --muted:#8a6f9c; --line:#f3d9ec;
+  --accent:#e83e9a; --accent-soft:#ffe3f3; --warn:#d6455f; --warn-soft:#ffe6ea; --bar:#ff6fb5;
+  --r1:#ff5fa8; --r2:#ff9a4d; --r3:#ffd23f; --r4:#4fd68b; --r5:#4fb4ff; --r6:#a974ff;
+  --rainbow:linear-gradient(90deg,var(--r1),var(--r2),var(--r3),var(--r4),var(--r5),var(--r6));
+  --page:linear-gradient(135deg,#ffe4f2 0%,#fff3d9 22%,#e2fbe9 45%,#def1ff 70%,#f0e4ff 100%);
+  --shadow:0 6px 18px rgba(232,62,154,.12);
+  --t1:#ffe3f1; --t2:#fff0d6; --t3:#dff8e8; --t4:#ece2ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1029; --card:#281838; --text:#fdeefa; --muted:#c9a9d8; --line:#45295c;
+    --accent:#ff7cc0; --accent-soft:#45203f; --warn:#ff8fa3; --warn-soft:#4a1f2c; --bar:#ff7cc0;
+    --page:linear-gradient(135deg,#2a1033 0%,#2b1a12 22%,#102a1c 45%,#10233a 70%,#23143f 100%);
+    --shadow:0 6px 18px rgba(0,0,0,.35);
+    --t1:#4a1f3c; --t2:#47321a; --t3:#173a29; --t4:#30224f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#1c1029; --card:#281838; --text:#fdeefa; --muted:#c9a9d8; --line:#45295c;
+    --accent:#ff7cc0; --accent-soft:#45203f; --warn:#ff8fa3; --warn-soft:#4a1f2c; --bar:#ff7cc0;
+    --page:linear-gradient(135deg,#2a1033 0%,#2b1a12 22%,#102a1c 45%,#10233a 70%,#23143f 100%);
+    --shadow:0 6px 18px rgba(0,0,0,.35);
+    --t1:#4a1f3c; --t2:#47321a; --t3:#173a29; --t4:#30224f;
+    color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding-block:16px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.1rem;margin:8px 0 16px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+h2{font-size:1rem;margin:0 0 12px}
+p{margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid .card{margin-bottom:0}
+.grid{margin-bottom:16px}
+.muted{color:var(--muted);font-size:.9rem}
+.hero{text-align:center;padding:26px 18px}
+.hero .label{color:var(--muted);font-size:.95rem}
+.hero .time{font-size:clamp(2rem,8vw,3.4rem);font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0}
+.hero .sub{color:var(--muted)}
+.reason{margin-top:12px;font-style:italic}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.big{width:100%;padding:18px;font-size:1.15rem;border-radius:14px}
+button.warn{color:var(--warn);border-color:var(--warn)}
+button.link{border:0;background:none;color:var(--muted);padding:4px 6px;text-decoration:underline}
+.actions{margin-bottom:16px}
+.small{font-size:.85rem}
+.foot{text-align:center;margin-top:24px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat .v{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.stat .k{color:var(--muted);font-size:.85rem}
+.progress{height:10px;background:var(--accent-soft);border-radius:6px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--accent);width:0}
+ul.timeline{list-style:none;margin:0;padding:0}
+ul.timeline li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+ul.timeline li:first-child{border-top:0}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);margin-top:5px}
+li.done .dot{background:var(--accent);border-color:var(--accent)}
+li.done .when{color:var(--accent)}
+.when{font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:2px;height:110px}
+.bars .b{flex:1;background:var(--bar);border-radius:3px 3px 0 0;min-height:2px;opacity:.9}
+.bars .b.zero{background:var(--line)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:4px}
+.hbar{display:grid;grid-template-columns:96px 1fr 28px;gap:8px;align-items:center;font-size:.9rem;margin:6px 0}
+.hbar .track{height:12px;background:var(--accent-soft);border-radius:6px;overflow:hidden}
+.hbar .track div{height:100%;background:var(--bar)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{padding:6px 12px;border-radius:999px;font-size:.9rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.plan{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.plan:first-of-type{border-top:0}
+.plan b{font-weight:600}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+input,textarea,select{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.check input{width:auto;margin-top:5px}
+.overlay{position:fixed;inset:0;background:var(--bg);display:none;overflow:auto;z-index:10;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.overlay.open{display:block}
+.overlay .inner{max-width:560px;margin:0 auto;padding:20px 16px 48px;text-align:center}
+.count{font-size:3.2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.breath{width:150px;height:150px;border-radius:50%;background:var(--accent-soft);border:3px solid var(--accent);margin:18px auto;display:flex;align-items:center;justify-content:center;font-weight:600;transform:scale(.7);transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1)}
+.breath.out{transition-duration:6s}
+.rule{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 12px;font-weight:600;margin:12px 0}
+.tip{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin:12px 0;text-align:left}
+.tip h3{font-size:.8rem;letter-spacing:.05em;color:var(--accent);margin:0 0 4px}
+.tip ul{margin:0 0 0 18px;padding:0}
+.tip li{margin:4px 0}
+.tip .mine{font-weight:600;margin-bottom:8px}
+.banner{background:var(--warn-soft);border:1px solid var(--warn);border-radius:14px;padding:16px;margin-bottom:16px}
+.banner ol{margin:8px 0 8px 20px;padding:0}
+.two{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:6px 4px;border-top:1px solid var(--line)}
+.hidden{display:none}
+.rot{transition:opacity .5s;min-height:3em}
+.rot.fade{opacity:0}
+.fact{border-left:4px solid var(--accent);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
+.fact .tag{font-size:.75rem;letter-spacing:.06em;color:var(--accent);font-weight:700;margin-bottom:2px}
+.nudge{text-align:center;color:var(--muted);font-style:italic;margin:4px 0 16px;padding:0 8px}
+
+/* rainbow theme */
+body{background:var(--page) fixed;font-family:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","Varela Round",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1{font-size:1.9rem;font-weight:800;letter-spacing:0;text-align:center;margin:12px 0 18px;color:var(--accent)}
+h1 span{background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.05rem;font-weight:700}
+.card,.stat{border:2px solid transparent;border-radius:22px;box-shadow:var(--shadow);
+  background:linear-gradient(var(--card),var(--card)) padding-box,var(--rainbow) border-box}
+.hero .time{background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.hero .label{font-weight:600}
+.stat{text-align:center}
+.stat:nth-child(1){background:linear-gradient(var(--t1),var(--t1)) padding-box,var(--rainbow) border-box}
+.stat:nth-child(2){background:linear-gradient(var(--t2),var(--t2)) padding-box,var(--rainbow) border-box}
+.stat:nth-child(3){background:linear-gradient(var(--t3),var(--t3)) padding-box,var(--rainbow) border-box}
+.stat:nth-child(4){background:linear-gradient(var(--t4),var(--t4)) padding-box,var(--rainbow) border-box}
+button{border-radius:999px;border-width:2px}
+button.primary{background:linear-gradient(90deg,var(--r1),var(--r6));border:0;color:#fff;box-shadow:0 4px 12px rgba(232,62,154,.3);transition:transform .15s}
+button.primary:hover{transform:translateY(-1px) scale(1.01)}
+button.big{border-radius:999px;font-weight:800}
+button.link{box-shadow:none;border-radius:0}
+.progress{height:14px;border-radius:999px}
+.progress>div{background:var(--rainbow);border-radius:999px}
+.hbar .track{border-radius:999px;height:14px}
+.hbar .track div{border-radius:999px}
+.hbar:nth-child(6n+1) .track div,.bars .b:nth-child(6n+1){background:var(--r1)}
+.hbar:nth-child(6n+2) .track div,.bars .b:nth-child(6n+2){background:var(--r2)}
+.hbar:nth-child(6n+3) .track div,.bars .b:nth-child(6n+3){background:var(--r3)}
+.hbar:nth-child(6n+4) .track div,.bars .b:nth-child(6n+4){background:var(--r4)}
+.hbar:nth-child(6n+5) .track div,.bars .b:nth-child(6n+5){background:var(--r5)}
+.hbar:nth-child(6n) .track div,.bars .b:nth-child(6n){background:var(--r6)}
+.bars .b{border-radius:6px 6px 0 0;opacity:1}
+.bars .b.zero{background:var(--line)}
+ul.timeline li:nth-child(6n+1).done .dot{background:var(--r1);border-color:var(--r1)}
+ul.timeline li:nth-child(6n+2).done .dot{background:var(--r2);border-color:var(--r2)}
+ul.timeline li:nth-child(6n+3).done .dot{background:var(--r3);border-color:var(--r3)}
+ul.timeline li:nth-child(6n+4).done .dot{background:var(--r4);border-color:var(--r4)}
+ul.timeline li:nth-child(6n+5).done .dot{background:var(--r5);border-color:var(--r5)}
+ul.timeline li:nth-child(6n).done .dot{background:var(--r6);border-color:var(--r6)}
+.dot{width:16px;height:16px}
+.chip{background:var(--card)}
+.chip.on{background:linear-gradient(90deg,var(--r1),var(--r6));border-color:transparent;color:#fff}
+.fact{border-left-width:2px}
+.nudge{color:var(--accent);font-weight:600}
+.reason{color:var(--accent);font-weight:600}
+input,textarea,select{border-width:2px;border-radius:14px;background:var(--card)}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+.overlay{background:var(--page)}
+.breath{background:linear-gradient(135deg,var(--t1),var(--t4));border:4px solid var(--r1);box-shadow:0 0 0 8px rgba(255,95,168,.15)}
+.count{background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.tip,.rule{border-radius:18px}
+.banner{border-radius:22px;border-width:2px}
+/* self-care */
+.actions{display:grid;gap:12px}
+.soft{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--rainbow) border-box;color:var(--text);font-weight:700}
+.care{text-align:left;margin-bottom:12px}
+.care .tag{font-size:.75rem;letter-spacing:.06em;color:var(--accent);font-weight:700}
+.care .name{font-size:1.1rem;font-weight:700;margin:2px 0 6px}
+.care .what{background:var(--accent-soft);border-radius:14px;padding:8px 12px;margin-top:10px}
+.care .what b{color:var(--accent)}
+/* in-page dialog */
+#dlg{z-index:30;background:rgba(40,20,60,.45)}
+#dlg .box{max-width:440px;margin:18vh auto 0;text-align:center}
+#dlg .wrap{padding:0 16px}
+#slipOverlay .inner{text-align:left}
+#slipOverlay .cost{background:var(--warn-soft);border:1px solid var(--warn);border-radius:14px;padding:12px 14px;margin:16px 0}
+#slipOverlay .cost ul{margin:6px 0 0 18px;padding:0}
+#dlgText{margin-top:10px;min-height:120px;font-size:.8rem}
+#dlgBtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+/* support chat */
+#chatBtn{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:5;background:#ff5fa8;color:#fff;border:0;border-radius:999px;padding:14px 24px;font-weight:700;box-shadow:0 6px 16px rgba(255,95,168,.45)}
+.chat{max-width:620px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:12px 16px}
+.chathead{display:flex;justify-content:space-between;align-items:center;font-size:1.1rem;padding:4px 0 8px}
+#chatLog{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px 2px}
+.bub{max-width:84%;padding:10px 14px;border-radius:20px;line-height:1.4}
+.bub.bot{align-self:flex-start;background:var(--card);box-shadow:var(--shadow);border-bottom-left-radius:6px}
+.bub.me{align-self:flex-end;background:linear-gradient(90deg,var(--r1),var(--r6));color:#fff;border-bottom-right-radius:6px}
+#chatOpts{max-height:38vh;overflow:auto;padding:4px 0}
+#chatForm{display:flex;gap:8px;padding-top:4px}
+#chatForm input{flex:1}
+#cOtherForm{display:flex;gap:8px;margin:4px auto 8px;max-width:420px}
+#cOtherForm[hidden]{display:none}
+#cOtherForm input{flex:1;min-width:0}
+</style>
+<main>
+  <h1>🌈 <span>Quit IQOS</span> ✨</h1>
+
+  <div id="setupNote" class="card hidden">
+    <h2>Start here: set your quit date</h2>
+    <p class="muted">Open <b>Settings</b> at the bottom of the page, choose the day and time of your last stick, and save. Everything else is already filled in for 10 sticks a day at 4 € a pack.</p>
+  </div>
+
+  <div id="slipBanner" class="banner hidden">
+    <h2 id="slipTitle">You logged a slip. Stop here.</h2>
+    <p>Your own rule: one means more. The next ten minutes decide whether this stays a slip.</p>
+    <ol>
+      <li>Get rid of the rest of the pack now.</li>
+      <li>Put the device and charger somewhere hard to reach, or hand them to someone.</li>
+      <li>Message or call your support person.</li>
+      <li>Write down what set it off, and add an if-then plan for it below.</li>
+    </ol>
+    <p class="muted" id="slipCost">It's a slip, not a restart. Your clock keeps counting from your quit date; what you smoked and bought came off your totals.</p>
+    <button id="slipDismiss">I've done this</button>
+  </div>
+
+  <section class="card hero">
+    <div class="label" id="heroLabel">Time since you quit</div>
+    <div class="time" id="heroTime">–</div>
+    <div class="sub" id="heroSub"></div>
+    <div class="reason rot" id="heroReason"></div>
+  </section>
+
+  <div class="actions">
+    <button class="primary big" id="craveBtn">💖 I'm having a craving</button>
+    <button class="big soft" id="careBtn">🧘‍♀️ Self-care instead of a stick</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v" id="sMoney">–</div><div class="k">money not spent</div></div>
+    <div class="stat"><div class="v" id="sSticks">–</div><div class="k">sticks not used</div></div>
+    <div class="stat"><div class="v" id="sTime">–</div><div class="k">time got back</div></div>
+    <div class="stat"><div class="v" id="sCrave">–</div><div class="k">cravings beaten</div></div>
+  </div>
+
+  <section class="card fact">
+    <div><div class="tag" id="factTag">💡 WORTH KNOWING</div><div class="rot" id="factText"></div></div>
+    <button class="link" id="factNext">next</button>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>🎁 Savings goal</h2>
+      <p id="goalText" class="muted"></p>
+      <div class="progress"><div id="goalBar"></div></div>
+      <p id="goalEta" class="muted"></p>
+    </section>
+    <section class="card">
+      <h2>🌟 Next milestone</h2>
+      <p id="nextText"></p>
+      <div class="progress"><div id="nextBar"></div></div>
+      <p id="nextEta" class="muted"></p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>🦋 What your body is doing</h2>
+    <ul class="timeline" id="timeline"></ul>
+    <p class="muted" style="margin-top:10px">These stages describe nicotine withdrawal, which is the same whatever the source. Timings vary from person to person. Long-term health recovery after heated tobacco has not been studied yet, so this list doesn't claim any.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>⏰ Cravings by hour of day</h2>
+      <div class="bars" id="hourBars"></div>
+      <div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+      <p class="muted" id="hourNote" style="margin-top:8px"></p>
+    </section>
+    <section class="card">
+      <h2>📅 Cravings per day, last 14 days</h2>
+      <div class="bars" id="dayBars"></div>
+      <div class="axis"><span>14 days ago</span><span>today</span></div>
+      <p class="muted" id="dayNote" style="margin-top:8px"></p>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>🎯 Top triggers</h2>
+      <div id="trigBars"></div>
+    </section>
+    <section class="card">
+      <h2>📝 Recent log</h2>
+      <table id="logTable"></table>
+    </section>
+  </div>
+
+  <p class="nudge rot" id="nudgeText"></p>
+
+  <section class="card">
+    <h2>🪄 If-then plans</h2>
+    <div id="plans"></div>
+    <div class="row" style="margin-top:10px">
+      <div><label for="planIf">If…</label><input id="planIf" placeholder="I want one after lunch"></div>
+      <div><label for="planThen">then I will…</label><input id="planThen" placeholder="walk around the block"></div>
+      <div><label for="planTrig">Show it when the craving trigger is</label><select id="planTrig"></select></div>
+    </div>
+    <button id="planAdd" style="margin-top:12px">Add plan</button>
+  </section>
+
+  <p class="muted" id="syncNote" style="text-align:center">Your data is stored in this browser only.</p>
+
+  <details class="card" id="settings">
+    <summary><b>⚙️ Settings</b></summary>
+    <div class="row">
+      <div><label for="fQuit">Quit date and time (your last stick)</label><input type="datetime-local" id="fQuit"></div>
+      <div><label for="fPerDay">Sticks per day before quitting</label><input type="number" id="fPerDay" min="1" step="1"></div>
+      <div><label for="fPrice">Pack price (€)</label><input type="number" id="fPrice" min="0" step="0.1"></div>
+      <div><label for="fSize">Sticks per pack</label><input type="number" id="fSize" min="1" step="1"></div>
+    </div>
+    <label for="fReasons">Why I'm quitting (one reason per line, in your own words)</label>
+    <textarea id="fReasons" placeholder="I want to stop planning my day around the device"></textarea>
+    <div class="row">
+      <div><label for="fGoalName">Savings goal</label><input id="fGoalName" placeholder="Weekend trip"></div>
+      <div><label for="fGoalAmt">Goal amount (€)</label><input type="number" id="fGoalAmt" min="0" step="1"></div>
+      <div><label for="fSupName">Support person</label><input id="fSupName" placeholder="Name"></div>
+      <div><label for="fSupPhone">Their phone number</label><input id="fSupPhone" type="tel"></div>
+    </div>
+    <p style="margin-top:14px"><button class="primary" id="saveSettings">Save settings</button></p>
+    <p class="muted">A backup is a copy of your data that you can keep or move to another device.</p>
+    <p>
+      <button id="exportBtn">Download backup</button>
+      <button id="importBtn">Restore backup</button>
+      <input type="file" id="importFile" accept="application/json" class="hidden">
+      <button class="link" id="resetBtn">Erase everything</button>
+    </p>
+  </details>
+
+  <p class="foot"><button class="link small" id="slipBtn">I smoked / bought a pack</button></p>
+</main>
+
+<div class="overlay" id="dlg">
+  <div class="wrap"><div class="card box">
+    <p id="dlgMsg"></p>
+    <textarea id="dlgText" class="hidden" aria-label="Backup text"></textarea>
+    <div id="dlgBtns"></div>
+  </div></div>
+</div>
+
+<div class="overlay" id="slipOverlay" style="z-index:15">
+  <div class="inner">
+    <p style="margin:0 0 8px"><button class="soft" id="sBack">← Back</button></p>
+    <h2>Log a slip</h2>
+    <p class="muted">Be honest here: it keeps your numbers true. Your clock is not reset.</p>
+    <div class="row">
+      <div><label for="sFrom">From</label><input type="datetime-local" id="sFrom"></div>
+      <div><label for="sTo">To</label><input type="datetime-local" id="sTo"></div>
+      <div><label for="sSticks">Sticks smoked</label><input type="number" id="sSticks" min="0" step="1" inputmode="numeric"></div>
+      <div><label for="sPacks">Packs bought</label><input type="number" id="sPacks" min="0" step="1" inputmode="numeric"></div>
+    </div>
+    <div id="sTrigBox"><label>What set it off?</label><div class="chips" id="sTriggers"></div></div>
+    <div class="cost"><b>What this costs you</b><ul id="sCost"></ul></div>
+    <p><button class="primary big" id="sSave">Log it</button></p>
+  </div>
+</div>
+
+<button id="chatBtn" aria-label="Open support chat">💬 Support</button>
+
+<div class="overlay" id="craveOverlay">
+  <div class="inner">
+    <p style="text-align:left;margin:0 0 8px"><button class="soft" id="cBack">← Back</button></p>
+    <p class="muted">A craving peaks and passes in a few minutes. Stay here until the timer ends.</p>
+    <div class="count" id="cCount">5:00</div>
+    <div class="breath" id="cBreath">Breathe in</div>
+    <div class="rule">One stick means more sticks. Not even one.</div>
+    <p class="reason rot" id="cReason"></p>
+    <p class="muted">What set this off?</p>
+    <div class="chips" id="cTriggers" style="justify-content:center"></div>
+    <form id="cOtherForm" hidden><input id="cOther" maxlength="30" placeholder="What was it? e.g. Phone call" autocomplete="off" aria-label="Name this trigger"><button class="primary">Add</button></form>
+    <div class="tip" id="cTip"></div>
+    <p class="muted">How strong is it?</p>
+    <div class="chips" id="cIntensity" style="justify-content:center"></div>
+    <p style="margin-top:20px"><button class="soft" id="cCare">🧘‍♀️ Give me a self-care idea</button></p>
+    <p style="margin-top:12px"><button class="primary big" id="cPassed">🎉 It passed</button></p>
+    <p class="foot"><button class="link small" id="cSmoked">I smoked</button></p>
+  </div>
+</div>
+
+<div class="overlay" id="careOverlay" style="z-index:20">
+  <div class="inner">
+    <h2 style="font-size:1.3rem">🧘‍♀️ Self-care instead of a stick</h2>
+    <p class="muted">One idea at a time, in place of the stick. With the yoga and breathing ones, go gently and stop if you feel dizzy or anything hurts.</p>
+    <div id="careCards"></div>
+    <p style="margin-top:16px"><button class="primary big" id="careNext">✨ Show me another</button></p>
+    <p class="foot"><button class="link" id="careClose">close</button></p>
+  </div>
+</div>
+
+<div class="overlay" id="chatOverlay">
+  <div class="chat">
+    <div class="chathead"><b>🤗 Support chat</b><button class="link" id="chatClose">close</button></div>
+    <div id="chatLog"></div>
+    <div class="chips" id="chatOpts"></div>
+    <form id="chatForm"><input id="chatInput" placeholder="Or type a few words…" autocomplete="off" aria-label="Message"><button class="primary">Send</button></form>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='quit-iqos-v1';
+var MIN_PER_STICK=6; // one IQOS session lasts about six minutes
+var TRIGGERS=['Coffee','After a meal','Stress','Anger','Boredom','Alcohol','Night out with drinks','Work break','Sofa / TV','Car','With others','Other'];
+var DISTRACTIONS=['Drink a full glass of water, slowly.','Walk for five minutes, indoors or out.','Brush your teeth.','Chew gum or eat something crunchy.','Text someone, about anything.','Do ten squats or climb some stairs.','Run cold water over your wrists.','Tidy one small thing near you.'];
+var ADVICE={
+  'Coffee':['Finish the coffee, then get up straight away. The urge is tied to sitting with the cup.','Drink it somewhere you never used the device.','For the first two weeks, try tea or a different coffee so the old pairing has less pull.'],
+  'After a meal':['Leave the table as soon as you finish eating.','Brush your teeth or chew mint gum now. A clean mouth blunts the urge.','Take a ten-minute walk; it replaces the after-meal ritual.'],
+  'Stress':['Breathe out for longer than you breathe in, ten times.','Name the actual problem and one small next step. A stick would not have solved it.','Nicotine relieves withdrawal, not stress. The calm you remember was the craving ending.'],
+  'Anger':['Let the anger out through your body first: walk fast, climb stairs or squeeze your fists hard for ten seconds, then release.','Breathe out slowly, as if through a straw, ten times. Anger speeds your breathing; slowing it brings the heat down.','Say or write exactly what made you angry. A stick would not have fixed it, and the urge passes sooner than the anger does.'],
+  'Boredom':['Do something that needs both hands for five minutes.','Move to another room. Boredom cravings are tied to the spot you are in.','Start the smallest task on your list; the urge fades once you are occupied.'],
+  'Alcohol':['This is the highest-risk trigger, because alcohol lowers your guard. Make this round a soft drink.','Hold your glass in the hand that held the device.','Step away from anyone using, and leave early if the urge keeps building.'],
+  'Night out with drinks':['Decide your limit before you go out, and tell a friend you\'ve quit so they back you up.','Alternate every drink with water or a soft drink. The more you drink, the weaker your no gets.','When people step out to use, stay inside or go to the bar instead. If the urge keeps building, go home early: the night is not worth the restart.'],
+  'Work break':['Take the break anyway, without the device: walk, stretch, drink water.','Go somewhere other than your old spot.','Ask a colleague who doesn\'t use nicotine to join you.'],
+  'Sofa / TV':['Sit in a different seat from the one where you used the device.','Keep your hands busy: a drink, something crunchy, anything to hold.','Stand up and move for two minutes, then come back.'],
+  'Car':['Put on music or a podcast and open the window.','Keep gum where the device used to sit.','Clear every stick and charger out of the car today.'],
+  'With others':['Tell them you have quit, so nobody offers you one.','Step away while they use, and come back after.','Stay next to someone who doesn\'t use nicotine.'],
+  'Other':['Change what you are doing and where you are for five minutes.','Drink a full glass of water, slowly.','Add an if-then plan for this situation afterwards, so next time it has an answer.']
+};
+var MILESTONES=[
+  [20/60,'20 minutes','Heart rate and blood pressure start to settle after the last dose of nicotine.'],
+  [24,'1 day','The nicotine level in your blood has dropped sharply. Cravings and irritability build from here, as expected.'],
+  [72,'3 days','Withdrawal is usually at its worst about now. It eases from this point.'],
+  [168,'1 week','Cravings come less often and pass faster.'],
+  [672,'4 weeks','For most people the irritability, restlessness and poor concentration have faded.'],
+  [2160,'3 months','Cravings are occasional. The brain\'s nicotine receptors have moved back toward normal levels.'],
+  [8760,'1 year','A full year without nicotine.']
+];
+var DEFAULT_PLANS=[
+  ['I want one with my coffee','drink it somewhere new and take a short walk straight after','Coffee'],
+  ['I\'m stressed at work','take ten slow breaths, then step outside without the device','Stress'],
+  ['I\'ve just finished a meal','brush my teeth or chew gum straight away','After a meal'],
+  ['I\'m going on a night out with drinks','leave the device and sticks at home, bring only enough money for drinks, and stay inside when people go out to use','Night out with drinks'],
+  ['I\'m having a drink with friends','hold my glass in the hand that held the device and tell one friend I\'ve quit','Alcohol'],
+  ['I\'m bored on the sofa','move to another room and do something with my hands','Boredom'],
+  ['I\'m angry','walk fast for five minutes and breathe out slowly before I say or do anything','Anger']
+];
+
+var MOTIVATION=[
+  'You don\'t have to quit forever today. You only have to get through today.',
+  'Every craving you sit through makes the next one weaker.',
+  'The device was running your schedule. Now you are.',
+  'A hard day without a stick is still a day without a stick.',
+  'You are not giving something up. You are getting something back.',
+  'Discomfort now is the price. Freedom is what you are buying.',
+  'You have already done the hardest part: deciding.',
+  'Nothing a stick offers lasts longer than the stick.',
+  'Future you is grateful for exactly this moment.',
+  'It gets quieter. Keep going.'
+];
+// Real people, from published interviews, memoirs and news reports.
+var STORIES=[
+  'Dwight D. Eisenhower smoked four packs a day through the Second World War. A few years later he stopped completely and never smoked again. Asked how he did it, he said: "I simply gave myself an order."',
+  'Allen Carr, an accountant, smoked 100 cigarettes a day and had failed to quit many times. On 15 July 1983, aged 48, he stopped for good. He then wrote "The Easy Way to Stop Smoking", which has sold millions of copies and helped a great many others quit.',
+  'Lady Gaga said in 2020 that she had gone from about 40 cigarettes a day to none, cold turkey. She called it brutal, and said she would never smoke again.',
+  'Gisele Bündchen wrote in her memoir "Lessons" that in her early twenties she was having panic attacks while smoking, reportedly a pack a day, and drinking wine and three mocha Frappuccinos daily. She stopped all of it at once and took up yoga and meditation instead.',
+  'Barack Obama had smoked since his teens and kept trying to stop, chewing nicotine gum "strenuously", in his words. In February 2011 Michelle Obama said he had been smoke-free for almost a year, which means he did it while serving as US president.',
+  'Christy Turlington started smoking at 13 and was on a pack a day by 16. She quit at 26, after more than one try, gained ten pounds in the middle of a modelling career and said: "I would rather be 10 pounds heavier, tobacco-free and happy."',
+  'Jennifer Aniston was a heavy smoker for years. She credits yoga with helping her stop, and wrote about it in the introduction to her yoga teacher\'s book.',
+  'Matt Damon ended a habit of roughly 20 years in 2004 using hypnosis. He said afterwards that he no longer wanted cigarettes and wished he had done it sooner.'
+];
+var CRAVE_LINES=[
+  'This will pass whether you use a stick or not.',
+  'You have felt this before, and it ended.',
+  'The craving is a signal that your body is clearing nicotine. It is working.',
+  'Nothing is wrong. This is what getting free feels like.',
+  'Wait it out. You don\'t have to fight it, only outlast it.',
+  'In ten minutes you will be glad you stayed here.'
+];
+var NUDGES=[
+  'Plans made on a calm day protect you on a rough one.',
+  'Know your hardest hour, and decide in advance what you do in it.',
+  'A trigger is only a habit you haven\'t replaced yet.',
+  'Tell someone how many days it has been. Saying it out loud helps.',
+  'Tired, hungry or stressed is when cravings bite. Look after the basics.',
+  'Change the routine and the craving loses its cue.'
+];
+function facts(){
+  var st=state.settings, perStick=st.packPrice/st.packSize, day=st.perDay*perStick;
+  return [
+    'Most cravings fade within a few minutes, even if you do nothing about them.',
+    'Withdrawal usually peaks around day 3 and has mostly faded within 2 to 4 weeks.',
+    'One IQOS stick delivers about as much nicotine as one cigarette.',
+    'Half the nicotine from a stick is gone from your blood in about two hours. That is why the urge used to return on schedule.',
+    'The calm after a stick is mostly withdrawal ending. Nicotine creates the tension it then relieves.',
+    'Studies of people who quit nicotine find lower anxiety and stress a few months later than while they were using.',
+    'Even a short burst of exercise, such as a brisk five-minute walk, reduces a craving.',
+    'Cravings are tied to cues: a place, a drink, a time of day. Each time you get through a cue without a stick, the link weakens.',
+    'Most people who quit for good needed more than one attempt. A slip is information, not a verdict.',
+    st.perDay+' sticks a day is '+(st.perDay*365).toLocaleString('en')+' sticks a year, and about '+Math.round(st.perDay*MIN_PER_STICK*365/60)+' hours spent on them.',
+    'At your old rate you were spending '+euro(day*30)+' a month and '+euro(day*365)+' a year on sticks.',
+    'Heated tobacco is not risk-free, and no long-term safety studies exist. Stopping removes the question.'
+  ];
+}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t;} return a;}
+// Shows one line from a list. A new line appears on each page load (or each call to next),
+// and the remaining order is remembered so nothing repeats until the whole list has been shown.
+var ROT_KEY='quit-iqos-rot';
+function rotStore(){ try{return JSON.parse(localStorage.getItem(ROT_KEY))||{};}catch(e){return {};} }
+function rotator(id,getList,onShow){
+  var node=document.getElementById(id);
+  function show(){
+    var all=rotStore(), list=getList(), queue=(all[id]||[]).filter(function(s){return list.indexOf(s)>=0;});
+    if(!queue.length||all[id+':n']!==list.length) queue=shuffle(list);
+    node.textContent=queue.shift()||''; node.classList.remove('fade'); if(onShow) onShow(node.textContent);
+    all[id]=queue; all[id+':n']=list.length; try{localStorage.setItem(ROT_KEY,JSON.stringify(all));}catch(e){}
+  }
+  function next(){ node.classList.add('fade'); setTimeout(show,300); }
+  show();
+  return {next:next, reset:show};
+}
+// built-in triggers, then the ones the user has added, then Other
+function allTriggers(){ return TRIGGERS.slice(0,-1).concat(state.triggers,['Other']); }
+function fillPlanTrig(){
+  var sel=$('planTrig'), v=sel.value; sel.textContent='';
+  allTriggers().forEach(function(t){var o=el('option',null,t); o.value=t; sel.appendChild(o);});
+  if(v) sel.value=v;
+}
+function quoted(list){return list.map(function(s){return '"'+s+'"';});}
+
+function fresh(){
+  return {settings:{quitAt:null,perDay:10,packPrice:4,packSize:20,reasons:[],goalName:'',goalAmount:120,supportName:'',supportPhone:''},
+    cravings:[],slips:[],plans:DEFAULT_PLANS.map(function(p){return {i:p[0],t:p[1],g:p[2]};}),triggers:[],ritual:{},slipBanner:false};
+}
+var mem=null;
+function normalize(s){
+  var f=fresh(), k;
+  for(k in f){ if(!(k in s)) s[k]=f[k]; }
+  for(k in f.settings){ if(!(k in s.settings)) s.settings[k]=f.settings[k]; }
+  s.plans.forEach(function(p){ if(!p.g) DEFAULT_PLANS.forEach(function(d){ if(d[0]===p.i) p.g=d[2]; }); });
+  return s;
+}
+function load(){
+  try{var raw=localStorage.getItem(KEY); if(raw) return normalize(JSON.parse(raw));}catch(e){}
+  return fresh();
+}
+// persist() keeps a copy on this device; save() also marks the state as changed and sends it to the account.
+function persist(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+function save(){ state.rev=Date.now(); persist(); pushSoon(); }
+var state=load();
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
+function euro(n){return n.toFixed(2).replace('.',',')+' €';}
+function pad(n){return n<10?'0'+n:''+n;}
+function dayKey(t){var d=new Date(t); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function fmtDur(ms){
+  var s=Math.max(0,Math.floor(ms/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sec=s%60;
+  return (d?d+'d ':'')+pad(h)+'h '+pad(m)+'m '+pad(sec)+'s';
+}
+function fmtSpan(hours){
+  if(hours<1) return Math.max(1,Math.round(hours*60))+' min';
+  if(hours<48) return Math.round(hours)+' h';
+  return Math.round(hours/24)+' days';
+}
+
+// A slip: {t: start, e: end of the time range, g: trigger, n: sticks smoked, p: packs bought, c: 1 if logged from a craving}.
+// Slips saved before n/p existed were one stick each, charged at the per-stick price.
+function slipSticks(s){ return s.n==null?1:s.n; }
+function slipSpent(s,st){ return s.p==null&&s.n==null?st.packPrice/st.packSize:(s.p||0)*st.packPrice; }
+function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
+function slipText(s){
+  var a=[], n=slipSticks(s), p=s.p||0;
+  if(n) a.push('Smoked '+plural(n,'stick')); if(p) a.push((n?'bought ':'Bought ')+plural(p,'pack'));
+  var txt=(a.join(', ')||'Slip')+(s.g?' · '+s.g:'');
+  if(s.e&&s.e!==s.t){ var e=new Date(s.e); txt+=' · until '+(dayKey(s.e)!==dayKey(s.t)?pad(e.getDate())+'/'+pad(e.getMonth()+1)+' ':'')+pad(e.getHours())+':'+pad(e.getMinutes()); }
+  return txt;
+}
+// every calendar day a slip touches, from its start to its end
+function slipDayKeys(s){
+  var keys=[], d=new Date(dayKey(s.t)+'T00:00'), last=dayKey(s.e||s.t);
+  for(var i=0;i<400;i++){ var k=dayKey(d.getTime()); keys.push(k); if(k>=last) break; d.setDate(d.getDate()+1); }
+  return keys;
+}
+function localInput(t){ var d=new Date(t); return dayKey(t)+'T'+pad(d.getHours())+':'+pad(d.getMinutes()); }
+function calc(now){
+  var st=state.settings, q=st.quitAt;
+  var out={started:false,future:false};
+  if(!q) return out;
+  if(now<q){out.future=true; out.until=q-now; return out;}
+  out.started=true;
+  var slipsAfter=state.slips.filter(function(s){return s.t>=q&&s.t<=now;});
+  out.streakMs=now-q;
+  var perStick=st.packPrice/st.packSize, elapsedDays=(now-q)/864e5;
+  out.smoked=slipsAfter.map(slipSticks).reduce(sum,0);
+  out.packs=slipsAfter.map(function(s){return s.p||0;}).reduce(sum,0);
+  out.spent=slipsAfter.map(function(s){return slipSpent(s,st);}).reduce(sum,0);
+  out.avoided=Math.max(0,elapsedDays*st.perDay-out.smoked);
+  out.money=Math.max(0,elapsedDays*st.perDay*perStick-out.spent);
+  out.minutes=out.avoided*MIN_PER_STICK;
+  var total=Math.floor((new Date(dayKey(now)+'T00:00')-new Date(dayKey(q)+'T00:00'))/864e5)+1;
+  var slipDays={}, qDay=dayKey(q), nowDay=dayKey(now); slipsAfter.forEach(function(s){ if(slipSticks(s)>0) slipDayKeys(s).forEach(function(k){ if(k>=qDay&&k<=nowDay) slipDays[k]=1; }); });
+  out.totalDays=total; out.freeDays=total-Object.keys(slipDays).length;
+  out.perDayMoney=st.perDay*(st.packPrice/st.packSize);
+  return out;
+}
+
+function tick(){
+  var now=Date.now(), c=calc(now), st=state.settings;
+  $('setupNote').classList.toggle('hidden',!!st.quitAt);
+  if(!st.quitAt){ $('heroLabel').textContent='No quit date yet'; $('heroTime').textContent='–'; $('heroSub').textContent='Set it in Settings below.'; }
+  else if(c.future){ $('heroLabel').textContent='Quit day starts in'; $('heroTime').textContent=fmtDur(c.until); $('heroSub').textContent='Use the time to get the device, charger and every last stick out of the house.'; }
+  else { $('heroLabel').textContent='Time since you quit'; $('heroTime').textContent=fmtDur(c.streakMs); $('heroSub').textContent='Stick-free on '+c.freeDays+' of '+c.totalDays+' day'+(c.totalDays===1?'':'s')+(c.smoked||c.packs?' · '+[c.smoked?plural(c.smoked,'stick')+' smoked':'',c.packs?plural(c.packs,'pack')+' bought':''].filter(Boolean).join(', ')+', taken off your totals':''); }
+  $('sMoney').textContent=c.started?euro(c.money):'–';
+  $('sSticks').textContent=c.started?Math.floor(c.avoided):'–';
+  if(c.started){var m=c.minutes; $('sTime').textContent=m<60?Math.floor(m)+' min':(m<1440?(m/60).toFixed(1)+' h':(m/1440).toFixed(1)+' days');} else $('sTime').textContent='–';
+  $('sCrave').textContent=state.cravings.filter(function(x){return x.o==='passed';}).length;
+
+  // goal
+  var g=st.goalAmount||0, name=st.goalName||'your goal';
+  if(!g){ $('goalText').textContent='Set a goal amount in Settings.'; $('goalBar').style.width='0'; $('goalEta').textContent=''; }
+  else {
+    var have=c.started?c.money:0, pct=Math.min(100,have/g*100);
+    $('goalText').textContent=euro(have)+' of '+euro(g)+' toward '+name;
+    $('goalBar').style.width=pct+'%';
+    var per=st.perDay*(st.packPrice/st.packSize);
+    $('goalEta').textContent=have>=g?'Reached. Go and get it.':(per>0?'About '+Math.ceil((g-have)/per)+' more stick-free days at '+euro(per)+' a day.':'');
+  }
+
+  // milestones use time since the quit date (a slip does not reset them)
+  var hrs=c.started?c.streakMs/36e5:0, next=null, prev=0;
+  var items=$('timeline').children;
+  for(var i=0;i<MILESTONES.length;i++){
+    var done=c.started&&hrs>=MILESTONES[i][0];
+    if(items[i]) items[i].className=done?'done':'';
+    if(!done&&!next){next=MILESTONES[i]; prev=i?MILESTONES[i-1][0]:0;}
+  }
+  if(!c.started){ $('nextText').textContent='Starts counting on your quit day.'; $('nextBar').style.width='0'; $('nextEta').textContent=''; }
+  else if(!next){ $('nextText').textContent='Every milestone reached.'; $('nextBar').style.width='100%'; $('nextEta').textContent=''; }
+  else { $('nextText').textContent=next[1]+': '+next[2]; $('nextBar').style.width=Math.min(100,(hrs-prev)/(next[0]-prev)*100)+'%'; $('nextEta').textContent=fmtSpan(next[0]-hrs)+' to go'; }
+}
+
+function renderStatic(){
+  var st=state.settings;
+  fillPlanTrig();
+  // timeline
+  var tl=$('timeline'); tl.textContent='';
+  var yearly=st.perDay*(st.packPrice/st.packSize)*365;
+  MILESTONES.forEach(function(m,i){
+    var li=el('li'); li.appendChild(el('span','dot'));
+    var d=el('div'); d.appendChild(el('div','when',m[1]));
+    d.appendChild(el('div','muted',i===MILESTONES.length-1?m[2]+' About '+euro(yearly)+' not spent.':m[2]));
+    li.appendChild(d); tl.appendChild(li);
+  });
+  // hour chart
+  var hours=[]; for(var h=0;h<24;h++) hours.push(0);
+  state.cravings.forEach(function(c){hours[new Date(c.t).getHours()]++;});
+  bars($('hourBars'),hours,function(i){return pad(i)+':00';});
+  var maxH=Math.max.apply(null,hours);
+  $('hourNote').textContent=maxH?'Hardest hour so far: '+pad(hours.indexOf(maxH))+':00. Plan something for it.':'Log cravings with the green button and your pattern will show here.';
+  // day chart
+  var days=[], labels=[], today=new Date(dayKey(Date.now())+'T00:00').getTime();
+  for(var d=13;d>=0;d--){var k=dayKey(today-d*864e5+432e5); labels.push(k); days.push(0);}
+  state.cravings.forEach(function(c){var ix=labels.indexOf(dayKey(c.t)); if(ix>=0) days[ix]++;});
+  bars($('dayBars'),days,function(i){return labels[i];});
+  var a=days.slice(0,7).reduce(sum,0), b=days.slice(7).reduce(sum,0);
+  $('dayNote').textContent=(a+b)?(b<a?'Fewer cravings this week than last ('+b+' vs '+a+').':'This week: '+b+'. Previous week: '+a+'.'):'Nothing logged yet.';
+  // triggers
+  var counts={}; state.cravings.forEach(function(c){if(c.g) counts[c.g]=(counts[c.g]||0)+1;});
+  state.slips.forEach(function(s){if(s.g&&!s.c) counts[s.g]=(counts[s.g]||0)+1;});
+  var tb=$('trigBars'); tb.textContent='';
+  var keys=Object.keys(counts).sort(function(x,y){return counts[y]-counts[x];}).slice(0,6);
+  if(!keys.length) tb.appendChild(el('p','muted','Tag a craving or a slip with what set it off and the biggest triggers will rank here.'));
+  keys.forEach(function(k){
+    var row=el('div','hbar'); row.appendChild(el('span',null,k));
+    var tr=el('div','track'), f=el('div'); f.style.width=(counts[k]/counts[keys[0]]*100)+'%'; tr.appendChild(f); row.appendChild(tr);
+    row.appendChild(el('span','muted',counts[k])); tb.appendChild(row);
+  });
+  // log
+  var tbl=$('logTable'); tbl.textContent='';
+  var ev=state.cravings.map(function(c){return {t:c.t,x:(c.o==='passed'?'Craving passed':'Craving, smoked')+(c.g?' · '+c.g:'')+(c.n?' · strength '+c.n:'')};})
+    .concat(state.slips.map(function(s){return {t:s.t,x:slipText(s)};}))
+    .sort(function(x,y){return y.t-x.t;}).slice(0,8);
+  if(!ev.length){var tr0=el('tr'); tr0.appendChild(el('td','muted','Nothing logged yet.')); tbl.appendChild(tr0);}
+  ev.forEach(function(e){var tr=el('tr'), d=new Date(e.t); tr.appendChild(el('td','muted',pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes()))); tr.appendChild(el('td',null,e.x)); tbl.appendChild(tr);});
+  // plans
+  var pl=$('plans'); pl.textContent='';
+  state.plans.forEach(function(p,i){
+    var row=el('div','plan'), txt=el('div');
+    txt.appendChild(el('b',null,'If '+p.i+', ')); txt.appendChild(document.createTextNode('then I will '+p.t+'.')); if(p.g) txt.appendChild(el('div','muted','Shown for: '+p.g));
+    var rm=el('button','link','remove'); rm.onclick=function(){state.plans.splice(i,1); save(); renderStatic();};
+    row.appendChild(txt); row.appendChild(rm); pl.appendChild(row);
+  });
+  $('slipBanner').classList.toggle('hidden',!state.slipBanner);
+  tick();
+}
+function sum(a,b){return a+b;}
+function bars(box,vals,title){
+  box.textContent=''; var max=Math.max.apply(null,vals)||1;
+  vals.forEach(function(v,i){var b=el('div','b'+(v?'':' zero')); b.style.height=(v?Math.max(6,v/max*100):2)+'%'; b.title=title(i)+': '+v; box.appendChild(b);});
+}
+
+// settings
+function fillForm(){
+  var st=state.settings, d=new Date(st.quitAt||Date.now());
+  $('fQuit').value=dayKey(d.getTime())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+  $('fPerDay').value=st.perDay; $('fPrice').value=st.packPrice; $('fSize').value=st.packSize;
+  $('fReasons').value=st.reasons.join('\n'); $('fGoalName').value=st.goalName; $('fGoalAmt').value=st.goalAmount;
+  $('fSupName').value=st.supportName; $('fSupPhone').value=st.supportPhone;
+}
+$('saveSettings').onclick=function(){
+  var st=state.settings, q=new Date($('fQuit').value).getTime();
+  if(isNaN(q)){dialog('Choose a quit date and time.'); return;}
+  st.quitAt=q;
+  st.perDay=Math.max(1,parseFloat($('fPerDay').value)||10);
+  st.packPrice=Math.max(0,parseFloat($('fPrice').value)||0);
+  st.packSize=Math.max(1,parseFloat($('fSize').value)||20);
+  st.reasons=$('fReasons').value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+  st.goalName=$('fGoalName').value.trim(); st.goalAmount=Math.max(0,parseFloat($('fGoalAmt').value)||0);
+  st.supportName=$('fSupName').value.trim(); st.supportPhone=$('fSupPhone').value.trim();
+  save(); $('settings').open=false; renderStatic(); window.scrollTo(0,0);
+};
+// In-page dialogs (browser confirm/alert boxes are not shown inside a claude.ai page).
+// buttons: [label, class, handler(textValue), keepOpen]
+function dialog(msg,opt){
+  opt=opt||{}; $('dlgMsg').textContent=msg;
+  var ta=$('dlgText'); ta.classList.toggle('hidden',opt.text==null); ta.value=opt.text||''; ta.readOnly=!opt.editable;
+  var box=$('dlgBtns'); box.textContent='';
+  (opt.buttons||[['OK','primary']]).forEach(function(b){
+    var btn=el('button',b[1]||'',b[0]);
+    btn.onclick=function(){ if(!b[3]) $('dlg').classList.remove('open'); if(b[2]) b[2](ta.value); };
+    box.appendChild(btn);
+  });
+  $('dlg').classList.add('open');
+}
+function ask(msg,yes,onYes){ dialog(msg,{buttons:[[yes,'primary',onYes],['Cancel','']]}); }
+function backupAsText(json){
+  dialog('Saving a file isn\'t available here. Copy this text and keep it somewhere safe. To bring it back, use "Restore backup" and paste it in.',{text:json,buttons:[
+    ['Copy','primary',function(v){ $('dlgText').select(); try{navigator.clipboard.writeText(v).catch(function(){});}catch(e){} },true],['Done','']]});
+}
+$('exportBtn').onclick=function(){
+  var json=JSON.stringify(state,null,2), name='quit-iqos-backup-'+dayKey(Date.now())+'.json';
+  if(window.claude&&window.claude.use){
+    window.claude.use('downloads').then(function(d){ if(!d) throw {code:'unavailable'}; return d.save({filename:name,data:json}); })
+      .catch(function(e){ if(e&&e.code==='declined') return; backupAsText(json); });
+    return;
+  }
+  var a=el('a'); a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  a.download=name; document.body.appendChild(a); a.click(); a.remove();
+};
+function restoreFrom(text){
+  var s; try{ s=JSON.parse(text); if(!s.settings||!Array.isArray(s.cravings)) throw 0; }catch(e){ dialog('That is not a backup from this dashboard.'); return; }
+  ask(sync.doc?'Replace your data with the backup? This changes it on all your devices.':'Replace the data in this browser with the backup?','Replace',function(){
+    state=normalize(s); save(); fillForm(); renderStatic();
+  });
+}
+$('importBtn').onclick=function(){
+  dialog('Choose your backup file, or paste the backup text below.',{text:'',editable:true,buttons:[
+    ['Choose a file','',function(){$('importFile').click();}],['Restore from text','primary',function(v){restoreFrom(v);}],['Cancel','']]});
+};
+$('importFile').onchange=function(){
+  var f=this.files[0]; if(!f) return; var rd=new FileReader();
+  rd.onload=function(){ restoreFrom(rd.result); };
+  rd.readAsText(f); this.value='';
+};
+$('resetBtn').onclick=function(){ ask(sync.doc?'Erase your quit date, log and plans from your Claude account and all your devices? This cannot be undone.':'Erase your quit date, log and plans from this browser? This cannot be undone.','Erase everything',function(){ state=fresh(); save(); fillForm(); $('settings').open=true; renderStatic(); }); };
+$('planAdd').onclick=function(){
+  var i=$('planIf').value.trim(), t=$('planThen').value.trim(); if(!i||!t) return;
+  state.plans.push({i:i.replace(/^if\s+/i,''),t:t.replace(/^(then\s+)?(i\s+will\s+)?/i,''),g:$('planTrig').value}); $('planIf').value=''; $('planThen').value=''; save(); renderStatic();
+};
+
+// slips
+var sTrig='', slipDone=null; // runs after a slip is logged (the craving flow uses it to close the craving)
+function slipForm(){
+  var st=state.settings;
+  var n=Math.max(0,Math.floor(+$('sSticks').value||0)), p=Math.max(0,Math.floor(+$('sPacks').value||0));
+  var ul=$('sCost'); ul.textContent='';
+  if(!n&&!p){ ul.appendChild(el('li',null,'Enter the sticks you smoked and any packs you bought.')); return null; }
+  if(n) ul.appendChild(el('li',null,'−'+plural(n,'stick')+' from sticks not used, and about '+Math.round(n*MIN_PER_STICK)+' min less time got back'));
+  if(p) ul.appendChild(el('li',null,'−'+euro(p*st.packPrice)+' from money not spent, and from your savings goal'));
+  else ul.appendChild(el('li',null,'No money comes off, since you didn\'t buy a pack. If you did, add it above.'));
+  if(n) ul.appendChild(el('li',null,'Every day in that time range no longer counts as stick-free'));
+  ul.appendChild(el('li',null,'Your clock and milestones keep counting from your quit date'));
+  return {n:n,p:p};
+}
+function openSlip(fromCraving,done){
+  var d=new Date();
+  $('sFrom').value=localInput(d.getTime()); $('sTo').value=localInput(d.getTime());
+  $('sSticks').value=1; $('sPacks').value=0; slipDone=done||null; $('slipOverlay').dataset.c=fromCraving?1:0;
+  sTrig=''; $('sTrigBox').hidden=!!fromCraving;
+  chipRow($('sTriggers'),allTriggers(),function(o){sTrig=o;},'');
+  slipForm(); $('slipOverlay').classList.add('open'); window.scrollTo(0,0);
+}
+['sSticks','sPacks'].forEach(function(id){ $(id).oninput=slipForm; });
+$('sBack').onclick=function(){ slipDone=null; $('slipOverlay').classList.remove('open'); };
+$('sSave').onclick=function(){
+  var v=slipForm(); if(!v){ $('sSticks').focus(); return; }
+  var now=Date.now(), t=new Date($('sFrom').value).getTime(), e=new Date($('sTo').value).getTime();
+  if(isNaN(t)){ dialog('Choose when it started.'); return; }
+  if(isNaN(e)) e=t;
+  if(e<t){ dialog('"To" has to be after "From".'); return; }
+  if(t>now){ dialog('"From" can\'t be in the future.'); return; }
+  if(e>now) e=now;
+  var sl={t:t,e:e,n:v.n,p:v.p,c:+$('slipOverlay').dataset.c}; if(sTrig&&!sl.c) sl.g=sTrig; state.slips.push(sl);
+  var st=state.settings;
+  $('slipTitle').textContent=v.n?'You logged '+plural(v.n,'stick')+'. Stop here.':'You bought '+plural(v.p,'pack')+'. Don\'t open it.';
+  $('slipCost').textContent='It\'s a slip, not a restart. Your clock keeps counting from your quit date. '+
+    (v.n?plural(v.n,'stick')+' and about '+Math.round(v.n*MIN_PER_STICK)+' min came off your totals':'')+
+    (v.n&&v.p?', and ':'')+(v.p?euro(v.p*st.packPrice)+' came off your savings':'')+'.';
+  state.slipBanner=true; $('slipOverlay').classList.remove('open');
+  var done=slipDone; slipDone=null; if(done) done(); else { save(); renderStatic(); }
+  window.scrollTo(0,0);
+};
+$('slipBtn').onclick=function(){ openSlip(false); };
+$('slipDismiss').onclick=function(){state.slipBanner=false; save(); renderStatic();};
+
+// craving flow
+var cv=null;
+function chipRow(box,opts,onPick,sel){
+  box.textContent='';
+  opts.forEach(function(o){var b=el('button','chip',o); if(o===sel) b.classList.add('on'); b.onclick=function(){[].forEach.call(box.children,function(x){x.classList.remove('on');}); b.classList.add('on'); onPick(o);}; box.appendChild(b);});
+}
+function showTip(){
+  var box=$('cTip'); box.textContent='';
+  if(!cv.g){ box.appendChild(el('div',null,'Tap what set this off to get advice for that situation. Meanwhile: '+cv.tip)); return; }
+  var mine=state.plans.filter(function(p){return p.g===cv.g;});
+  if(mine.length){
+    box.appendChild(el('h3',null,'YOUR PLAN'));
+    mine.forEach(function(p){box.appendChild(el('div','mine','If '+p.i+', then I will '+p.t+'.'));});
+  }
+  box.appendChild(el('h3',null,'FOR '+cv.g.toUpperCase()));
+  var ul=el('ul'); (ADVICE[cv.g]||ADVICE.Other).forEach(function(a){ul.appendChild(el('li',null,a));}); box.appendChild(ul);
+}
+function trigChips(){
+  chipRow($('cTriggers'),allTriggers(),function(o){cv.g=o; $('cOtherForm').hidden=o!=='Other'; if(o==='Other') $('cOther').focus(); showTip();},cv.g);
+  $('cOtherForm').hidden=cv.g!=='Other';
+}
+// turns what was typed under "Other" into a trigger of its own, kept for next time
+function nameOther(){
+  var name=$('cOther').value.replace(/\s+/g,' ').trim().slice(0,30); $('cOther').value='';
+  if(!cv||!name) return false;
+  var all=allTriggers(), hit=null;
+  all.forEach(function(t){ if(t.toLowerCase()===name.toLowerCase()) hit=t; });
+  if(!hit){ hit=name.charAt(0).toUpperCase()+name.slice(1); state.triggers.push(hit); }
+  cv.g=hit; return true;
+}
+$('cOtherForm').onsubmit=function(e){ e.preventDefault(); if(nameOther()){ save(); trigChips(); showTip(); renderStatic(); } };
+function breathe(){
+  if(!cv) return; var b=$('cBreath');
+  b.className='breath in'; b.textContent='Breathe in';
+  cv.bt=setTimeout(function(){ if(!cv) return; b.className='breath out'; b.textContent='Breathe out'; cv.bt=setTimeout(breathe,6000); },4000);
+}
+$('craveBtn').onclick=function(){
+  cv={start:Date.now(),g:'',n:0,tip:DISTRACTIONS[Math.floor(Math.random()*DISTRACTIONS.length)]};
+  rotCrave.reset();
+  $('cOther').value=''; trigChips();
+  chipRow($('cIntensity'),['1','2','3','4','5'],function(o){cv.n=+o;});
+  showTip(); $('craveOverlay').classList.add('open'); window.scrollTo(0,0);
+  cv.iv=setInterval(function(){
+    var left=300-Math.floor((Date.now()-cv.start)/1000);
+    $('cCount').textContent=left>0?Math.floor(left/60)+':'+pad(left%60):'Done';
+  },250);
+  $('cCount').textContent='5:00';
+  setTimeout(breathe,50);
+};
+function endCraving(outcome){
+  if(!cv) return; clearInterval(cv.iv); clearTimeout(cv.bt);
+  // Back leaves without logging the craving; a trigger added with the Add button was already saved
+  if(outcome==='back'){ cv=null; $('cOther').value=''; $('cBreath').className='breath'; $('craveOverlay').classList.remove('open'); return; }
+  if(cv.g==='Other') nameOther();
+  state.cravings.push({t:cv.start,g:cv.g,n:cv.n,o:outcome}); cv=null;
+  $('cBreath').className='breath'; $('craveOverlay').classList.remove('open');
+  save(); renderStatic();
+}
+$('cPassed').onclick=function(){endCraving('passed');};
+$('cBack').onclick=function(){endCraving('back');};
+$('cSmoked').onclick=function(){ openSlip(true,function(){endCraving('smoked');}); };
+
+// rotating lines: your own reasons are mixed in with the built-in ones
+var rotHero=rotator('heroReason',function(){return quoted(state.settings.reasons).concat(MOTIVATION);});
+var rotFact=rotator('factText',function(){return facts().concat(STORIES);},function(t){ $('factTag').textContent=STORIES.indexOf(t)>=0?'🏆 SUCCESS STORY':'💡 WORTH KNOWING'; });
+var rotNudge=rotator('nudgeText',function(){return NUDGES;});
+var rotCrave=rotator('cReason',function(){return quoted(state.settings.reasons).concat(CRAVE_LINES);});
+$('factNext').onclick=function(){rotFact.next();};
+
+
+// ---- account sync (claude.ai only): one private document per person, last change wins ----
+// state.rev  = when this device last changed the data
+// state.base = the rev this device last saw saved in the account
+var sync={doc:null,ready:false,writing:false,dirty:false,timer:null,asking:false};
+function setSync(t){ $('syncNote').textContent=t; }
+function hasData(){ return !!(state.settings.quitAt||state.cravings.length||state.slips.length); }
+function pushSoon(){ if(!sync.doc||!sync.ready) return; clearTimeout(sync.timer); sync.timer=setTimeout(push,800); }
+function push(){
+  if(!sync.doc) return;
+  if(sync.writing){ sync.dirty=true; return; }
+  if(!state.rev) state.rev=Date.now();
+  var rev=state.rev, body=JSON.parse(JSON.stringify(state)); delete body.base;
+  sync.writing=true; setSync('Saving to your Claude account…');
+  sync.doc.set({rev:rev,state:body}).then(function(){
+    state.base=rev; persist(); setSync('Saved to your Claude account.');
+  },function(e){
+    setSync(e&&e.code==='quota_exceeded'?'Your Claude account storage for this page is full. Changes are kept on this device only.':'Couldn\'t save to your Claude account just now. Changes are kept on this device and will be sent with your next change.');
+  }).then(function(){ sync.writing=false; if(sync.dirty){ sync.dirty=false; push(); } });
+}
+function adopt(remote){
+  state=normalize(JSON.parse(JSON.stringify(remote.state))); state.rev=state.base=remote.rev; persist();
+  var typing=$('settings').contains(document.activeElement);
+  if(!typing){ fillForm(); $('settings').open=!state.settings.quitAt; }
+  renderStatic(); setSync('Up to date with your Claude account.');
+}
+function onRemote(snap){
+  if(snap.metadata.hasPendingWrites||sync.asking) return;
+  var remote=snap.exists?snap.data():null, definitive=!snap.metadata.fromCache;
+  if(remote&&!remote.state) remote=null;
+  if(definitive){ clearTimeout(sync.loadTimer); sync.ready=true; }
+  if(!remote){ if(definitive){ if(hasData()) push(); else setSync('Connected. Your log will be saved to your Claude account.'); } return; }
+  if(remote.rev===state.rev){ if(state.base!==remote.rev){ state.base=remote.rev; persist(); } if(definitive) setSync('Up to date with your Claude account.'); return; }
+  var localChanged=state.rev!==state.base;
+  if(state.base===undefined&&hasData()){
+    // this device has a log the account has never seen, and the account already holds another one
+    if(!definitive) return;
+    sync.asking=true;
+    dialog('This device has a log that isn\'t in your Claude account, and your account already holds a different one. Which do you want to keep?',{buttons:[
+      ['Keep the account\'s log','primary',function(){ sync.asking=false; adopt(remote); }],
+      ['Keep this device\'s log','',function(){ sync.asking=false; state.rev=Date.now(); persist(); push(); }]]});
+    return;
+  }
+  if(!localChanged||!hasData()||remote.rev>(state.rev||0)) adopt(remote);
+  else if(definitive) push();
+}
+if(window.claude&&window.claude.use){
+  setSync('Connecting to your Claude account…');
+  Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
+    if(!r[0]||!r[1]) throw 0;
+    return r[1].id().then(function(uid){
+      if(!uid) throw 0;
+      sync.doc=r[0].doc('data/users/'+uid+'/quit');
+      sync.loadTimer=setTimeout(function(){ setSync('Can\'t reach your Claude account yet. Changes are kept on this device for now.'); },10000);
+      sync.doc.onSnapshot(onRemote,function(){ clearTimeout(sync.loadTimer); sync.doc=null; setSync('Saving to your Claude account has stopped. Changes are kept on this device only.'); });
+    });
+  }).catch(function(){ sync.doc=null; setSync('Saving to your Claude account isn\'t available here. Your log is kept on this device only.'); });
+}
+
+// ---- self-care ideas: [name, how to do it, what this accomplishes] ----
+var YOGA=[
+  ['Child\'s pose (Balasana)','Kneel, sit back on your heels and fold forward until your forehead rests on the floor or a cushion. Arms forward or by your sides. Stay for ten slow breaths.','Releases the back and shoulders and turns your attention inward. Folding forward with slow breathing settles a racing mind.'],
+  ['Legs up the wall (Viparita Karani)','Lie on your back with your hips near a wall and rest your legs straight up against it. Arms out, palms up. Stay for five minutes.','Takes the weight off tired legs and slows everything down. It is five minutes of doing nothing on purpose, which is longer than a craving lasts.'],
+  ['Cat-cow (Marjaryasana-Bitilasana)','On hands and knees, breathe in as you drop your belly and lift your chest, breathe out as you round your back. Ten slow rounds.','Ties movement to breath and loosens a spine stiff from sitting. It gives the restlessness of withdrawal somewhere to go.'],
+  ['Standing forward fold (Uttanasana)','Stand with feet hip-width apart, bend your knees generously and let your upper body hang. Hold your elbows and sway for a minute. Come up slowly.','Lets go of tension in the neck and back, and the head-down position feels quietening. Coming up slowly gives you a clean restart.'],
+  ['Tree pose (Vrksasana)','Stand on one leg with the other foot against your ankle, calf or inner thigh, never on the knee. Hands at your chest. Five breaths each side.','Balancing takes your whole attention, so there is no room left for the craving thought. It also leaves you feeling steady.'],
+  ['Warrior II (Virabhadrasana II)','Step your feet wide apart, turn one foot out and bend that knee over the ankle. Arms out at shoulder height, gaze over the front hand. Five breaths each side.','Works the legs and opens the chest, which lifts energy when you feel flat. It is a strong posture, and it tends to make you feel that way too.'],
+  ['Three sun salutations (Surya Namaskar)','Move through three slow rounds: reach up, fold forward, step back, lower, lift the chest, push back to downward dog, step forward, rise.','Warms the whole body and raises your heart rate a little, and even brief exercise reduces a craving. It is a good replacement for a "break" stick.'],
+  ['Seated twist (Ardha Matsyendrasana, easy version)','Sit tall with legs crossed. Put your right hand behind you and your left hand on your right knee, and turn gently to the right. Five breaths, then the other side.','Unwinds the back after sitting at a desk or on the sofa, and deep breathing in a twist is naturally slow and deliberate.']
+];
+var BREATH=[
+  ['Alternate nostril breathing (Nadi Shodhana)','Close your right nostril with your thumb and breathe in through the left. Close the left with your ring finger, open the right and breathe out. Breathe in right, switch, out left. That is one round; do five.','Slow, even breathing settles the nervous system, and the counting holds your attention. Your hand is at your face doing something other than holding a stick.'],
+  ['Humming bee breath (Bhramari)','Breathe in through your nose, then hum softly with your lips closed for the whole breath out. Six times.','The long, humming exhale is one of the quickest ways to feel calmer, and the sound drowns out mental chatter.'],
+  ['Cooling breath (Sitali)','Curl your tongue into a tube, or purse your lips, and sip air in slowly through your mouth. Close your mouth and breathe out through your nose. Ten times.','It copies the motion of drawing on a stick, but all you take in is cool air. It satisfies the mouth habit and leaves a fresh feeling.'],
+  ['Long exhale breathing','Breathe in through your nose for a count of 4 and out for a count of 6 or 8. Keep going for two minutes.','A breath out that is longer than the breath in slows your heart rate and tells your body it is safe to relax.'],
+  ['Equal breathing (Sama Vritti)','Breathe in for 4, hold for 4, out for 4, hold for 4. Repeat for two minutes. Skip the holds if they feel uncomfortable.','The steady count gives your mind one simple job, which interrupts the craving loop and steadies you under stress.'],
+  ['Three-part breath (Dirga)','With one hand on your belly and one on your chest, breathe in to fill the belly, then the ribs, then the chest. Breathe out in reverse order. Ten breaths.','Uses your full lungs, which withdrawal tension tends to stop you doing. Feeling them fill is a reminder of what you are protecting.']
+];
+var RITUAL_CARE=[
+  ['Hand cream massage','Take a generous amount of hand cream and work it slowly into each finger, your palms and your wrists for two minutes.','Keeps your hands busy for the length of a craving and leaves them smelling of something you chose.'],
+  ['Cold water and moisturiser','Splash your face with cold water ten times, pat it dry and take a full minute to apply moisturiser.','The cold is a sharp sensory reset that interrupts the urge, and the minute of care after it replaces the pause a stick used to give you.'],
+  ['Brush your teeth and tongue','Give it a proper two minutes, then finish with mouthwash or a mint.','A clean, minty mouth makes a stick far less appealing and marks a clear end to the moment.'],
+  ['A slow cup of herbal tea','Make a tea you like, hold the cup in both hands and drink it without doing anything else.','The warm cup and the sipping replace the hand-to-mouth ritual, and making it fills the first, hardest minutes.'],
+  ['A warm shower','Take a shower with your favourite body wash, and let the water run over your neck and shoulders for a while.','Changes your whole physical state, and it is one place the device never went. You come out feeling like you have started again.'],
+  ['Paint your nails','Choose a colour and paint them carefully, one coat, then let them dry properly.','Occupies both hands for twenty minutes or more, and wet nails can\'t pick anything up. You end with something pretty to look at.'],
+  ['Face mask','Put on a face mask, set a timer for ten to fifteen minutes and lie down while it works.','The timer is longer than any craving, so by the time you rinse it off the urge has gone and your skin has had a treat.'],
+  ['Scalp massage','Use your fingertips to make slow circles over your whole scalp for two minutes, then brush your hair gently.','Releases tension you carry in your head and neck, and the steady touch is soothing when you feel irritable.'],
+  ['Lip balm ritual','Apply lip balm slowly and with attention, then drink a glass of water.','Gives your lips and hands the small familiar motion they are missing, with nothing harmful attached.'],
+  ['Foot soak','Fill a basin with warm water, add salts or a few drops of oil if you have them, and soak your feet for ten minutes.','Keeps you sitting in one place, away from your usual spots, and warmth in the feet relaxes the whole body.'],
+  ['Body lotion, slowly','Smooth lotion over your arms and legs with long, unhurried strokes.','Slow touch on your own skin is calming and brings you back into your body when your mind is fixed on the craving.'],
+  ['A favourite scent','Put a little perfume or oil on your wrists, close your eyes and take five slow breaths of it.','Your sense of smell sharpens after you stop, so this is a pleasure you are getting back. It also gets you breathing slowly and deeply.']
+];
+var DRAW=[
+  ['Colour a mandala','Print or open a mandala or any colouring page and fill it in for ten minutes, working from the centre outwards.','Repetitive colouring absorbs your attention and keeps your hands busy for longer than a craving lasts.'],
+  ['Pattern doodle','Draw a square about the size of your palm, divide it into a few sections and fill each one with a different repeating pattern: dots, waves, stripes, scales.','Small, repetitive strokes are soothing, and there is no way to do it wrong, so your mind can settle.'],
+  ['Draw your breath','Put your pen on the paper. Let the line rise as you breathe in and fall as you breathe out, and carry on across the whole page.','It slows your breathing without you forcing it, and leaves you with a picture of yourself calming down.'],
+  ['Blind contour of your hand','Look only at your free hand, not at the paper, and draw its outline in one continuous line without lifting the pen.','It needs your eyes and your hand at once, so the craving gets no attention. The odd result usually makes you smile.'],
+  ['Draw the craving','Give the craving a shape, a colour and a face. Then draw it again smaller, and once more smaller still.','Putting the urge on paper makes it something outside you that you can look at, and shrinking it is a reminder that it fades.'],
+  ['Rainbow stripes','Fill a page with bands of colour in rainbow order, using pencils, pens or whatever you have.','Simple, cheerful and impossible to get wrong. Choosing each colour keeps you in the present moment.'],
+  ['Draw your reward','Sketch the thing you are saving for, and write the price next to it.','Makes the money you are no longer spending feel real, and points your mind at what you gain.'],
+  ['Wrong-hand doodle','Draw anything at all, a flower, your cup, a cat, with the hand you don\'t normally write with.','It is awkward enough to need full concentration, and it occupies the hand that used to hold the device.']
+];
+var JOURNAL=[
+  ['A letter from future me','Write five lines to yourself from one year ahead, stick-free. What does she want you to know today?','Connects this hard moment to the person you are becoming, which makes it easier to protect her.'],
+  ['What do I actually need?','Finish this sentence three different ways: "Under this craving, what I really need is…"','A craving often stands in for something else, such as rest, a break, comfort or company. Naming it lets you give yourself the real thing.'],
+  ['Three wins today','List three things you did well today, however small. Getting this far without a stick counts.','Trains your attention on progress, and gives you proof to reread on a rough day.'],
+  ['Dear craving','Write to the craving for three minutes without stopping. Tell it exactly what you think of it.','Gets the urge out of your head and onto the page, and three minutes of writing is usually enough for it to pass.'],
+  ['The minute before','Describe the minute before this urge started. Where were you, who was there, what were you feeling?','Shows you your triggers in your own words, so you can plan for them instead of being surprised.'],
+  ['What is already better','Write down everything that has improved since you stopped: your breathing, taste, smell, money, pride, time.','The gains arrive quietly and are easy to miss. Writing them down makes them count.'],
+  ['A day in my stick-free life','Describe an ordinary day six months from now, from waking up to going to bed, with no device in it.','Lets you rehearse the life you are building, so it feels familiar and reachable.'],
+  ['Why I started','Write your reasons for quitting as if explaining them to a close friend.','Your own words persuade you better than anyone else\'s, and you can add them to the dashboard\'s Settings afterwards.']
+];
+var LISTEN=[
+  ['"Weightless" by Marconi Union','Put on headphones, close your eyes and listen to the full eight minutes without doing anything else.','The track was written with sound therapists to slow the listener down, and eight minutes is longer than a craving.'],
+  ['A 528 Hz track','Search for "528 Hz music" and listen to five minutes of it at a low volume.','A small study found lower stress after listening to 528 Hz music. The evidence is thin, but slow, steady tones give your mind something restful to follow.'],
+  ['432 Hz music','Search for "432 Hz music", choose a track and listen to five minutes of it with your eyes closed.','Many people find this tuning soothing. The claims made for the number itself are unproven, and the benefit comes from pausing with slow, gentle sound.'],
+  ['Binaural beats, around 10 Hz','With headphones on, play an "alpha binaural beats" track for ten minutes. It only works with headphones, because each ear receives a slightly different tone.','Some studies link alpha-range beats to feeling more relaxed, though results are mixed. It is a reason to sit still with your eyes closed for ten minutes.'],
+  ['Brown noise or rain','Play brown noise, rain or ocean waves for ten minutes while you carry on with what you were doing.','A steady, low sound masks distractions and takes the edge off restlessness.'],
+  ['One slow song','Choose a slow piece at about 60 beats a minute, such as Debussy\'s "Clair de Lune" or Satie\'s "Gymnopédie No. 1", and breathe along with it.','Slow music encourages your breathing and heart rate to slow with it.'],
+  ['Your power song, sung out loud','Play the song that makes you feel unstoppable and sing every word.','Singing means long breaths out and a busy mouth, and one song is about the length of a craving.'],
+  ['Dance to one song','Put on something upbeat and move for the whole track, however you like.','Even a few minutes of movement reduces a craving, and it changes your mood quickly.'],
+  ['Singing bowls or chanting','Play a singing bowl recording or an "om" chant for five minutes and hum along quietly.','Humming lengthens your breath out, which is calming, and the sustained tones give your attention one thing to rest on.']
+];
+var CARE_CATS=[['🧘‍♀️ YOGA POSE','careYoga',YOGA],['🌬️ PRANAYAMA','careBreath',BREATH],['🛁 PERSONAL CARE RITUAL','careRitual',RITUAL_CARE],['🎨 DRAW OR COLOUR','careDraw',DRAW],['📓 JOURNALING PROMPT','careJournal',JOURNAL],['🎧 LISTEN','careListen',LISTEN]];
+function nextFrom(key,list){
+  var all=rotStore(), names=list.map(function(x){return x[0];});
+  var queue=(all[key]||[]).filter(function(n){return names.indexOf(n)>=0;});
+  if(!queue.length) queue=shuffle(names);
+  var name=queue.shift(); all[key]=queue;
+  try{localStorage.setItem(ROT_KEY,JSON.stringify(all));}catch(e){}
+  return list[names.indexOf(name)];
+}
+function careCard(tag,item){
+  var c=el('div','card care'); c.appendChild(el('div','tag',tag)); c.appendChild(el('div','name',item[0])); c.appendChild(el('div',null,item[1]));
+  var w=el('div','what'); w.appendChild(el('b',null,'What this does: ')); w.appendChild(document.createTextNode(item[2])); c.appendChild(w);
+  return c;
+}
+function showCare(){
+  var cat=nextFrom('careCat',CARE_CATS), box=$('careCards'); box.textContent='';
+  box.appendChild(careCard(cat[0],nextFrom(cat[1],cat[2])));
+  $('careOverlay').scrollTop=0;
+}
+function openCare(){ showCare(); $('careOverlay').classList.add('open'); }
+$('careBtn').onclick=openCare;
+$('cCare').onclick=openCare;
+$('careNext').onclick=showCare;
+$('careClose').onclick=function(){ $('careOverlay').classList.remove('open'); };
+
+// ---- guided support chat: prewritten replies chosen by button or by keyword ----
+function statLine(){
+  var c=calc(Date.now());
+  if(!c.started) return 'Your quit day hasn\'t started yet, and you are already preparing for it.';
+  return 'You have gone '+fmtSpan(c.streakMs/36e5)+' without a stick, skipped '+Math.floor(c.avoided)+' of them and kept '+euro(c.money)+'.';
+}
+function startTimerFromChat(){ closeChat(); $('craveBtn').click(); }
+var MENU=[['I\'m craving','crave'],['I\'m stressed','stress'],['I feel low or irritable','mood'],['I\'m thinking "just one"','justone'],['I slipped','slip'],['I can\'t sleep','sleep'],['I can\'t concentrate','focus'],['I\'m hungry all the time','hunger'],['People around me are using','others'],['Is what I feel normal?','normal'],['I need encouragement','cheer']];
+var TIMER=['Start the 5-minute timer',startTimerFromChat];
+var CHAT={
+  start:{menu:1,say:function(){return ['Hi, I\'m here. This is a guided chat: pick what fits, or type a few words and I\'ll find the closest topic.','What do you need right now?'];}},
+  root:{menu:1,say:function(){return ['What else is going on?'];}},
+  crave:{say:function(){return ['A craving rises, peaks and fades in a few minutes, whether or not you use a stick. You only have to outlast this one.','Two things work fastest: change where you are, and slow your breathing.'];},opts:[TIMER,['Give me a self-care idea',function(){closeChat();openCare();}],['It keeps coming back','craveback']]},
+  craveback:{say:function(){return ['Cravings that return are normal in the first weeks, and each one is a little weaker than the last if you don\'t feed it.','Look at the charts for your hardest hour and trigger, then give that moment an if-then plan. Planned moments are far easier than surprises.','If they stay intense, nicotine gum or lozenges can take the edge off. A pharmacist can advise on the dose.'];}},
+  stress:{say:function(){return ['Stress is the most common reason people reach for a stick, so it helps to know this: nicotine relieves withdrawal, not stress. The calm you remember was the craving ending.','Try this now: breathe in for 4 and out for 6, ten times. Then name the one thing stressing you most and the smallest next step on it.'];},opts:[['It\'s work','stresswork'],['It\'s people','stresspeople'],TIMER]},
+  stresswork:{say:function(){return ['Step away from the screen for five minutes without the device: water, stairs, fresh air. The break was always the useful part.','Then pick one task and do only that for 20 minutes. Stress shrinks when something moves.'];}},
+  stresspeople:{say:function(){return ['You don\'t have to settle it in this moment. Give yourself ten minutes before you reply or react.','If it helps, tell them you are quitting and a bit on edge this week. Most people ease off when they know.'];}},
+  mood:{say:function(){return ['Feeling flat, sad or snappy is one of the most common withdrawal effects. Your brain is adjusting to working without nicotine, and it usually lifts within two to four weeks.','What helps: daylight and a walk, proper meals, earlier nights, and telling someone how you feel.','If your mood is very low, lasts beyond a few weeks, or you have thoughts of harming yourself, please speak to a doctor. That deserves real support, not a dashboard.'];}},
+  justone:{say:function(){return ['You set the rule yourself: one stick means more sticks. "Just one" is the craving talking, and it always says the same thing.',statLine()+' One stick puts all of that back on the table.','Wait ten minutes before you decide anything. By then the thought will have lost most of its force.'];},opts:[TIMER]},
+  slip:{say:function(){return ['Okay. One stick is a slip, and what you do in the next ten minutes decides whether it stays one.','Right now: get rid of the rest of the pack, put the device out of reach, and tell someone.','Most people who quit for good slipped along the way. Nothing you have learned is lost.'];},opts:[['Done. What now?','slipwhy']]},
+  slipwhy:{say:function(){return ['Think about the minute before it happened: where were you, who were you with, what were you feeling?','Add an if-then plan for exactly that situation, so next time it already has an answer.','Then log the stick with the small link at the bottom of the dashboard, so your numbers stay honest.'];}},
+  sleep:{say:function(){return ['Trouble sleeping is common in the first weeks and settles on its own.','What helps: no caffeine after early afternoon, some exercise during the day, and the same bedtime each night.','If you use a nicotine patch, wearing it overnight can disturb sleep. Ask a pharmacist whether to take it off before bed.'];}},
+  focus:{say:function(){return ['Foggy concentration is a known withdrawal effect and is usually gone within two to four weeks.','Until then, work in 20-minute blocks with a real break between them, and write things down instead of holding them in your head.','Water and a short walk do more for focus right now than pushing through.'];}},
+  hunger:{say:function(){return ['Nicotine dulls appetite, so feeling hungrier after stopping is expected. Part of it is also your hands and mouth missing the ritual.','Keep easy things nearby: fruit, nuts, crunchy vegetables, gum, water.','This isn\'t the month to diet. Any weight change from quitting is usually small, and it is easier to deal with once the cravings have settled.'];}},
+  others:{say:function(){return ['Being around people who use is hard, especially early on. You are allowed to step away while they do.','Tell them you have quit, so nobody offers. Ask the people close to you not to use next to you for a few weeks.','If alcohol is involved, be extra careful: it is the trigger most likely to undo a quit.'];}},
+  normal:{say:function(){return ['Probably yes. In the first weeks it is normal to have cravings, irritability, restlessness, low mood, poor concentration, a bigger appetite and broken sleep.','These peak around day 3 and mostly fade within two to four weeks. They are signs of your body clearing nicotine.','See a doctor if something feels severe, lasts well beyond a month, or worries you.'];}},
+  cheer:{say:function(){var r=state.settings.reasons, out=[statLine()]; if(r.length) out.push('You wrote down why you are doing this: "'+r[Math.floor(Math.random()*r.length)]+'"'); out.push('Every hour you add makes the next one easier. You are in the hard part right now, and you are getting through it.'); return out;}},
+  crisis:{say:function(){return ['I\'m sorry you are feeling this way. This chat is prewritten and can\'t give you the support you deserve right now.','Please call your local emergency number now (112 in the EU), or contact a doctor or someone you trust and tell them how you feel.'];}},
+  unknown:{menu:1,say:function(){return ['I can only follow the topics below, so pick the closest one.'];}},
+  bye:{say:function(){return ['I\'m glad. I\'m here whenever you need me.'];},opts:[['Close chat',function(){closeChat();}]],noTail:1}
+};
+var KEYWORDS=[
+  [/suicid|kill myself|harm myself|hurt myself|end it all|don.?t want to live/,'crisis'],
+  [/just one|only one|one won|one stick|one puff/,'justone'],
+  [/slip|relaps|smoked|used a stick|i used|gave in|failed|caved/,'slip'],
+  [/crav|urge|want (one|a stick|to smoke)|need (one|a stick)/,'crave'],
+  [/sleep|insomnia|awake|tired|exhaust/,'sleep'],
+  [/focus|concentrat|foggy|brain|distract/,'focus'],
+  [/hungr|eat|weight|appetite|snack|food/,'hunger'],
+  [/friend|party|drink|alcohol|bar|others|people|partner|colleague/,'others'],
+  [/stress|anxi|nervous|overwhelm|panic|work|pressure/,'stress'],
+  [/sad|low|depress|irritab|angry|mood|cry|snappy|lonely|down/,'mood'],
+  [/normal|symptom|withdraw|headache|dizzy|cough|how long/,'normal'],
+  [/motivat|encourag|give up|can.?t do|hard|help|struggl|why/,'cheer']
+];
+var chatTimer=null;
+function chatBubble(text,who){ var log=$('chatLog'); log.appendChild(el('div','bub '+who,text)); log.scrollTop=log.scrollHeight; }
+function chatGo(id){
+  var node=CHAT[id], lines=node.say(), i=0;
+  clearTimeout(chatTimer); $('chatOpts').textContent='';
+  (function next(){
+    if(i<lines.length){ chatBubble(lines[i++],'bot'); chatTimer=setTimeout(next,500); return; }
+    var opts=node.menu?MENU.slice():(node.opts||[]).slice();
+    if(!node.menu&&!node.noTail){
+      var st=state.settings;
+      if(st.supportPhone) opts.push(['Call '+(st.supportName||'my support person'),function(){ chatBubble((st.supportName||'Your support person')+': '+st.supportPhone,'bot'); if(!window.claude){ location.href='tel:'+st.supportPhone.replace(/[^\d+]/g,''); } }]);
+      opts.push(['Something else','root'],['That helped, thanks','bye']);
+    }
+    opts.forEach(function(o){
+      var b=el('button','chip',o[0]);
+      b.onclick=function(){ chatBubble(o[0],'me'); if(typeof o[1]==='function') o[1](); else chatGo(o[1]); };
+      $('chatOpts').appendChild(b);
+    });
+    $('chatLog').scrollTop=$('chatLog').scrollHeight;
+  })();
+}
+function closeChat(){ clearTimeout(chatTimer); $('chatOverlay').classList.remove('open'); }
+$('chatBtn').onclick=function(){ $('chatLog').textContent=''; $('chatOverlay').classList.add('open'); chatGo('start'); };
+$('chatClose').onclick=closeChat;
+$('chatForm').onsubmit=function(e){
+  e.preventDefault(); var v=$('chatInput').value.trim(); if(!v) return; $('chatInput').value='';
+  chatBubble(v,'me'); var low=v.toLowerCase(), hit='unknown';
+  for(var i=0;i<KEYWORDS.length;i++){ if(KEYWORDS[i][0].test(low)){hit=KEYWORDS[i][1]; break;} }
+  chatGo(hit);
+};
+
+
+fillForm();
+if(!state.settings.quitAt) $('settings').open=true;
+renderStatic();
+setInterval(tick,1000);
+})();
+</script>
